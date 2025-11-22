@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Alias-free 4D Gaussian Splatting">
+  <meta name="keywords" content="Alias-free 4D Gaussian Splatting">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alias-free 4D Gaussian Splatting</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="./static/css/bootstrap-4.4.1.css">
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/72.png">
+
+  
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script src="./static/js/app.js"></script>
+  <script src="./static/js/video_comparison.js"></script>
+  <script src="./static/js/video_comparison_3.js"></script>
+
+  <link rel="stylesheet" href="./static/css/dics.original.css">
+  <link rel="stylesheet" href="./static/css/dics2.original.css">
+  <script src="./static/js/event_handler.js"></script>
+  <script src="./static/js/dics.original.js"></script>
+  <script src="./static/js/dics2.original.js"></script>
+  <script>
+    function openDemo(demoName) {
+      window.location = 'https://KevinSONG729.github.io/project-pages/SA-GS/demo/' + demoName + '.html';
+    }
+  </script>
+
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title" style="margin-bottom: 0"><strong>Alias-free 4D Gaussian Splatting</strong></h1>
+          <!-- <h2 class="title is-2 publication-title" style="margin-top: 0; margin-bottom: 0">Scale-Adaptive Gaussian Splatting for Training-Free Anti-Aliasing</h2> -->
+            
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              Zilong Chen</a><sup>1</sup>
+            </span>
+            <span class="author-block">
+              Huan-ang Gao</a><sup>2</sup>
+            </span>
+
+            <span class="author-block">
+              Delin Qu</a><sup>4</sup>
+            </span>
+            <br>
+
+            <span class="author-block">
+              Haohan Chi<sup>2</sup>
+            </span>
+            <span class="author-block">
+              Hao Tang<sup>5</sup>
+            </span>
+            <span class="author-block">
+              Kai Zhang<sup>†1</sup>
+            </span>
+              <span class="author-block">
+                Hao Zhao</a><sup>†2,3</sup>
+              </span>
+          </div>
+  
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Tsinghua Shenzhen International Graduate School, Tsinghua University</span>
+            <br>
+            <span class="author-block"><sup>2</sup>Institute for AI Industry Research (AIR), Tsinghua University</span>
+            <br>
+            <span class="author-block"><sup>3</sup>Beijing Academy of Artificial Intelligence, BAAI</span>
+            &emsp;
+            <span class="author-block"><sup>4</sup>Fudan University</span>
+            <br>
+            <span class="author-block"><sup>5</sup>Peking University</span>
+            &emsp;
+            <span class="author-block"><sup>†</sup>Corresponding author</span>
+              
+          </div>
+  
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=""
+                    class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                </span>
+                <span>Paper</span>
+                </a>
+              </span>
+  
+              <span class="link-block">
+                <a href=""
+                    class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            
+                <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/czl-gif/4daa"
+                    class="external-link button is-normal is-rounded is-dark disabled">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+              
+              </div>
+  
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+  
+
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+      
+          <video class="video" width="100%" id="xyalias6" loop playsinline autoplay muted src="resources/zoom_out_in/coffee_martini.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
+          <!-- <video class="video" width="40%" id="xyalias6" loop playsinline autoplay muted src="resources/bicycle_zoomoutin.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video> -->
+          <canvas height=0 class="videoMerge" id="xyalias6Merge"></canvas>
+      
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3" style="margin-top: -30px">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Existing dynamic scene reconstruction methods based on Gaussian Splatting enable real-time rendering and generate realistic images. However, adjusting the camera's focal length or the distance between Gaussian primitives and the camera to modify rendering resolution often introduces strong artifacts, stemming from the frequency constraints of 4D Gaussians and Gaussian scale mismatch induced by the 2D dilated filter. To address this, we derive a maximum sampling frequency formulation for 4D Gaussian Splatting and introduce a 4D scale-adaptive filter and scale loss, which flexibly regulates the sampling frequency of 4D Gaussian Splatting. Our approach eliminates high-frequency artifacts under increased rendering frequencies while effectively reducing redundant Gaussians in multi-view video reconstruction. We validate the proposed method through monocular and multi-view video reconstruction experiments.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+    <!-- Paper video. -->
+    <!--
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/MrKrnHhk8IA?rel=0&amp;showinfo=0"
+                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    -->
+    <!--/ Paper video. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3" style="margin-top: -20px">Motivation & Methods</h2>
+        <br><br>
+        <img src="./resources/model_images/mis.png" class="center">
+        <div class="content has-text-justified">
+          <p style="margin-top: 30px">
+            Similar to 3DGS, 4DGS undergoes substantial dilation when the sampling rate is lowered and experiences erosion along with high-frequency artifacts when the sampling rate is increased.This occurs because changes in resolution alter the effective pixel size while the Gaussian scale remains fixed, causing a mismatch between the Gaussian scale and the filter dilation scale, compounded by the absence of a maximum sampling frequency constraint in 4DGS.
+          </p>
+        </div>
+        <br><br>
+        <img src="./resources/model_images/teaser.png" class="center">
+        <div class="content has-text-justified">
+          <p style="margin-top: 30px">
+            The fixed dilation scale used by the 3D smoothing filter proposed in Mip-Splatting can inadvertently render imperceptible Gaussians with extremely small scales visible in 4DGS, and may alter the scale ratios among Gaussian dimensions, affecting Gaussian anisotropy. We present Alias-free-4DGS, which leverages a 4D Scale-adaptive Filter and Scale Regularization to jointly constrain the maximum sampling frequency of 4DGS. This reduces the filter’s minimum dilation scale and avoids significant filtering errors when Gaussian scales are much smaller than the filter’s dilation scale. Moreover, our 4D Scale-adaptive Filter masks out imperceptible Gaussians and adapts the dilation scale using the ratio of Gaussian scales before and after changes in the current time frame, thus mitigating the filter’s impact on Gaussian anisotropy. Alias-free-4DGS effectively eliminates artifacts that arise from varying sampling frequencies without compromising reconstruction quality.
+          </p>
+        </div>
+        
+
+      </div>
+    </div>
+    <!--/ Animation. -->
+  </div>
+</section>
+
+
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <!-- Results. -->
+    <div class="columns is-centered ">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered" style="margin-top: -30px">Results</h2>
+        <h3 class="title is-4 has-text-centered">Comparison on D-NeRF Dataset</h3>
+        <p>We first compare the full-resolution reconstruction quality of D3DGS, Mip-Splatting, and our method on the monocular video reconstruction dataset D-NeRF. It can be observed that the ability of D3DGS to model local deformations decreases after incorporating Mip-Splatting. Next, we compare our method with D3DGS and Mip-Splatting under both zoom-in and zoom-out conditions to validate the anti-aliasing capability of our approach.</p>
+
+        <h4 class="title is-5 has-text-centered">Full Resolution</h4>
+
+        <div class="row_two_columns">
+          <div class="content has-text-lefted">
+            <video class="video" id="full_resolution1" loop playsinline autoplay muted src="resources/full_res/jumpingjacks.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="full_resolution1Merge3"></canvas>
+          </div>
+          <div class="content has-text-righted" type="width:100px;">
+            <video class="video" id="full_resolution2" loop playsinline autoplay muted src="resources/full_res/hellwarrior.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="full_resolution2Merge3"></canvas>
+          </div>
+        </div>
+        <br>
+
+        <div class="container">
+          <ul class="nav nav-tabs nav-fill nav-justified" id="object-scale-recon">
+              <li class="nav-item">
+                <a class="nav-link active" onclick="objectSceneEvent(0)">jumpingjacks</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" onclick="objectSceneEvent(1)">standup</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" onclick="objectSceneEvent(2)">hellwarrior</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" onclick="objectSceneEvent(3)">mutant</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" onclick="objectSceneEvent(4)">bouncingballs</a>
+              </li>
+
+          </ul>
+          <div class="b-dics" style="width: 1035px; font-weight: 600;margin:auto">
+              <img src="resources/d_nerf_images/full/jumpingjacks_init.png" alt="D3DGS">
+              <img src="resources/d_nerf_images/full/jumpingjacks_mip.png" alt="Mip-Splatting">
+              <img src="resources/d_nerf_images/full/jumpingjacks_ours.png" alt="Ours">
+              <img src="resources/d_nerf_images/full/jumpingjacks_gt.png" alt="GT">
+          </div>
+        </div>
+        <br>
+
+        <h4 class="title is-5 has-text-centered">Zoom-out</h4>
+        <p>Training was performed at full resolution (800×800), and we subsequently present visualizations rendered at 1/4 resolution.</p>
+        <br>
+        <div class="row_two_columns">
+          <div class="content has-text-lefted">
+            <video class="video" id="dnerf_zoom_out1" loop playsinline autoplay muted src="resources/zoom_out/standup.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="dnerf_zoom_out1Merge3"></canvas>
+          </div>
+          <div class="content has-text-righted" type="width:100px;">
+            <video class="video" id="dnerf_zoom_out2" loop playsinline autoplay muted src="resources/zoom_out/mutant.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="dnerf_zoom_out2Merge3"></canvas>
+          </div>
+        </div>
+
+        <h4 class="title is-5 has-text-centered">Zoom-in</h4>
+        <p>Training was performed at 1/4 resolution, and we subsequently present visualizations rendered at full resolution (800×800)</p>
+        <br>
+        <div class="row_two_columns">
+          <div class="content has-text-lefted">
+            <video class="video" id="dnerf_zoom_in1" loop playsinline autoplay muted src="resources/zoom_in/trex.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="dnerf_zoom_in1Merge3"></canvas>
+          </div>
+          <div class="content has-text-righted" type="width:100px;">
+            <video class="video" id="dnerf_zoom_in2" loop playsinline autoplay muted src="resources/zoom_in/hook.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="dnerf_zoom_in2Merge3"></canvas>
+          </div>
+        </div>
+        <br>
+
+        <h3 class="title is-4 has-text-centered">Comparison on N3DV Dataset</h3>
+        <p>We compare our method with Mip-Splatting and 4DGaussian in the zoom-out and zoom-in cases, respectively. </p>
+        <br>
+        <h4 class="title is-5 has-text-centered">Zoom-out</h4>
+        <p>Training was performed at full resolution (1352×1014), and we subsequently present visualizations rendered at 1/4 resolution.</p>
+        <div class="row_three_columns">
+          <div class="content has-text-lefted">
+            <video class="video" width="100%" id="xyalias1" loop playsinline autoplay muted src="resources/zoom_out/cook_spinach.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias1Merge3"></canvas>
+          </div>
+          <div class="content has-text-righted">
+            <video class="video" width="100%" id="xyalias11" loop playsinline autoplay muted src="resources/zoom_out/coffee_martini.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias11Merge3"></canvas>
+          </div>
+          <div class="content has-text-righted">
+            <video class="video" width="100%" id="xyalias13" loop playsinline autoplay muted src="resources/zoom_out/cut_roasted_beef.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias13Merge3"></canvas>
+          </div>
+        </div>
+        
+        <div class="row_three_columns">
+          <div class="content has-text-lefted">
+            <video class="video" width="100%" id="xyalias2" loop playsinline autoplay muted src="resources/zoom_out/flame_steak.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias2Merge3"></canvas>
+          </div>
+          <div class="content has-text-righted">
+            <video class="video" width="100%" id="xyalias21" loop playsinline autoplay muted src="resources/zoom_out/flame_salmon_1.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias21Merge3"></canvas>
+          </div>
+          <div class="content has-text-righted">
+            <video class="video" width="100%" id="xyalias23" loop playsinline autoplay muted src="resources/zoom_out/sear_steak.mp4" onplay="resizeAndPlay3(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias23Merge3"></canvas>
+          </div>
+        </div>
+
+        <h4 class="title is-5 has-text-centered">Zoom-in</h4>
+        <p>Training was performed at 1/4 resolution, and we subsequently present visualizations rendered at full resolution (1352×1014).</p>
+
+        <div class="column is-full-width">
+          <div class="content has-text-centered">
+            <video class="video" width="100%" id="xyalias3" loop playsinline autoplay muted src="resources/zoom_in/flame_salmon_1.mp4" onplay="resizeAndPlay4(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias3Merge4"></canvas>
+          </div>
+        </div>
+        
+        <div class="column is-full-width">
+          <div class="content has-text-centered">
+            <video class="video" width="100%" id="xyalias4" loop playsinline autoplay muted src="resources/zoom_in/flame_steak.mp4" onplay="resizeAndPlay4(this)" ></video>
+            <canvas height=0 class="videoMerge" id="xyalias4Merge4"></canvas>
+          </div>
+        </div>
+          
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+</body>
+</html>
